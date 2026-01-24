@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
     REFRESH_TOKEN_EXPIRE_DAYS: int = 30
 
+    CSRF_SECRET_KEY: str
+
     STATIC_SALT: str
     SESSION_SECRET_KEY: str
 
