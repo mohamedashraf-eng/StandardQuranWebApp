@@ -47,8 +47,8 @@ app.add_middleware(
     secret_key=getattr(settings, "SESSION_SECRET_KEY", "Standard Quran Web App"),
     # For local dev over HTTP, 'Lax' is generally required for OAuth.
     # If you are using HTTPS, set https_only=True
-    # https_only=False, 
-    # same_site="lax"
+    https_only=False, 
+    same_site="lax"
 )
 
 # app.add_middleware(ProxyHeadersMiddleware, trusted_hosts="*")

@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     LINKEDIN_CLIENT_SECRET: str
     OAUTH_REDIRECT_BASE_URL: str
 
+    ENVIRONMENT: str
 
     # This configuration is crucial: it tells Pydantic to read the .env file
     model_config = SettingsConfigDict(
