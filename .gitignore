@@ -10,6 +10,7 @@ celerybeat-schedule
 .DS_Store
 .idea/
 *.log
+*.logs/
 coverage/
 htmlcov/
 .tox/
