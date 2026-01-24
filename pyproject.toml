@@ -16,4 +16,7 @@ dependencies = [
     "alembic>=1.18.1",
     "httpx>=0.28.1",
     "redis>=7.1.0",
+    "authlib>=1.6.6",
+    "itsdangerous>=2.2.0",
+    "colorlog>=6.10.1",
 ]

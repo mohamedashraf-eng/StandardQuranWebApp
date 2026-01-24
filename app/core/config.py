@@ -13,6 +13,16 @@ class Settings(BaseSettings):
     REFRESH_TOKEN_EXPIRE_DAYS: int = 30
 
     STATIC_SALT: str
+    SESSION_SECRET_KEY: str
+
+    GOOGLE_CLIENT_ID: str
+    GOOGLE_CLIENT_SECRET: str
+    FACEBOOK_CLIENT_ID: str
+    FACEBOOK_CLIENT_SECRET: str
+    LINKEDIN_CLIENT_ID: str
+    LINKEDIN_CLIENT_SECRET: str
+    OAUTH_REDIRECT_BASE_URL: str
+
 
     # This configuration is crucial: it tells Pydantic to read the .env file
     model_config = SettingsConfigDict(

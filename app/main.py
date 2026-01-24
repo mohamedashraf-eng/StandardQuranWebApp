@@ -1,7 +1,9 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
+from starlette.middleware.sessions import SessionMiddleware
 from app.core.config import settings
 from app.api.v1.router import api_router
+from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
 # Import the async function directly
 from app.db.init_db import create_database_if_not_exists
@@ -39,6 +41,17 @@ app = FastAPI(
 
 # Include Routers
 app.include_router(api_router, prefix="/api/v1")
+
+app.add_middleware(
+    SessionMiddleware, 
+    secret_key=getattr(settings, "SESSION_SECRET_KEY", "Standard Quran Web App"),
+    # For local dev over HTTP, 'Lax' is generally required for OAuth.
+    # If you are using HTTPS, set https_only=True
+    # https_only=False, 
+    # same_site="lax"
+)
+
+# app.add_middleware(ProxyHeadersMiddleware, trusted_hosts="*")
 
 @app.get("/")
 def root():
