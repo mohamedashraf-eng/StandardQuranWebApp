@@ -19,4 +19,5 @@ dependencies = [
     "authlib>=1.6.6",
     "itsdangerous>=2.2.0",
     "colorlog>=6.10.1",
+    "fastapi-csrf-protect>=1.0.7",
 ]
